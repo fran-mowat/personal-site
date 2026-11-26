@@ -14,7 +14,7 @@
     --blue-translucent: #2A80C033;
 
     --dark-blue: #0D2256;
-    --dark-blue-faded: #0D2256D9;
+    --dark-blue-faded: #0d2256f0;
 
     --navy: #050535;
 }
@@ -408,7 +408,13 @@ body{
 #experiences{
     background-color: var(--dark-blue);
     background-image: url("./static/images/navy-background.png");
-    padding: 80px 80px 20px;
+    padding: 80px 30px 20px;
+}
+
+@media (min-width: 550px){
+    #experiences{
+        padding: 80px 50px 20px;
+    }
 }
 
 #experiences > h1{
@@ -423,20 +429,17 @@ body{
 }
 
 #experiences .experiences-tile{
-    max-width: 160px;
-    height: 175px;
+    max-width: 300px;
     background-color: var(--dark-blue-faded);
     border: 1px solid var(--off-white);
     border-radius: 5px;
     position: relative;
     top: 0;
     transition: top ease 0.2s;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
+    display: grid;
+    grid-template-rows: 50px auto;
     gap: 20px;
-    padding: 30px 20px;
+    padding: 20px 10px;
 }
 
 #experiences .experiences-tile:hover{
@@ -445,38 +448,70 @@ body{
     box-shadow: 5px 5px 5px var(--blue);
 }
 
-#experiences .experiences-tile h1{
-    font-size: 20px;
-    margin: 0;
-}
-
-#experiences .experiences-tile div{
-    flex: auto;
+#experiences .experiences-tile .image-container{
+    padding: 5px 10px 0;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 #experiences .experiences-tile img{
-    width: 100%;
+    object-fit: contain;
+    width: 90%;
+    height: 100%;
 }
 
 #experiences .experiences-tile img.small{
-    width: 80%;
+    height: 70%;
 }
 
-#experiences p{
-    padding: 15px;
-    margin: 25px auto;
-    max-width: 500px;
-    border-radius: 5px;
+#experiences .experiences-tile img.large{
+    height: 160%;
+}
+
+#experiences .experiences-tile .description{
+    display: flex;
+    flex-direction: column;
+}
+
+#experiences .experiences-tile h1{
+    font-size: 17px;
+    margin: 0;
+    padding-bottom: 0;
+}
+
+#experiences .experiences-tile .caption{
+    color: var(--grey);
+    font-size: 13px;
+    margin: 5px 0 10px;
+}
+
+#experiences .experiences-tile .caption:last-of-type{
+    text-shadow: 5px 5px 10px var(--navy);
+}
+
+#experiences .experiences-tile p{
+    font-size: 15px;
+    margin: 20px 0 25px;
+}
+
+#experiences .experiences-tile .main-content{
+    flex-grow: 1;
+}
+
+#experiences p.cta {
+    background-color: var(--dark-blue-faded);
+    border-radius: 10px;
     border: 1px solid var(--off-white);
-    color: white;
-    background-color: var(--dark-blue);
+    padding: 20px;
+    margin: 35px auto 20px;
+    width: auto;
+    max-width: 600px;
 }
 
 #experiences a{
     color: var(--blue);
+    white-space: nowrap;
 }
 
 #contact{
