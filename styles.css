@@ -149,7 +149,7 @@ body{
     margin: 10px 0;
 }
 
-#home #links{
+.links{
     display: flex;
     flex-direction: row;
     justify-content: center;
@@ -158,13 +158,15 @@ body{
     margin: 50px 0 80px;
 }
 
-#home #links img{
+.links img{
     height: 50px;
-    transition: filter 0.5s;
+    transition: filter 0.2s, scale 0.3s;
+    filter: brightness(0.75);
 }
 
-#home #links img:hover{
-    filter: brightness(0.75);
+.links img:hover{
+    filter: brightness(1);
+    scale: 1.15;
 }
 
 #home #scroll{
@@ -530,10 +532,12 @@ body{
 }
 
 #contact #email{
-    height: 100px;
-    background-color: var(--blue);
+    height: 80px;
+    background-color: var(--blue-faded);
     border-radius: 10px;
-    margin: 40px auto;
+    margin: 40px auto 20px;
+    padding: 20px;
+    max-width: 600px;
     transition: background-color 0.5s;
     cursor: pointer;
     opacity: 1;
@@ -545,16 +549,28 @@ body{
 }
 
 #contact #email:hover{
-    background-image: url("./static/images/copy-logo.png");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 70px;
-    background-color: var(--blue-faded);
-    opacity: 0.7 !important;
+    background-color: var(--blue);
 }
 
 #contact #email img{
     display: none;
+}
+
+#contact #email p {
+    flex-grow: 1;
+    text-align: center;
+    color: white;
+}
+
+@media (min-width: 450px) {
+    #contact #email img:last-of-type{
+        display: block;
+        width: 50px;
+    }
+
+    #contact #email p {
+    text-align: left;
+}
 }
 
 @media (min-width: 550px){
@@ -562,9 +578,13 @@ body{
     justify-content: flex-start;
 }
     #contact #email img{
+        width: 50px;
         display: block;
-        width: 100px;
     }
+}
+
+#contact .links{
+    margin: 30px 0;
 }
 
 #bottom{
