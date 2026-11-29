@@ -2,7 +2,7 @@ import { Octokit } from "https://esm.sh/@octokit/core";
  
 const scrollToTop = () => {
     document.body.scrollTop = 0; //safari
-    document.documentElement.scollTop = 0; //chrome, firefox, ie, opera 
+    document.documentElement.scrollTop = 0; //chrome, firefox, ie, opera 
     window.scrollTo(0,0);
 };
 
@@ -97,7 +97,7 @@ const getRepoLanguages = async (repositoryName) => {
         
         const languageTitle = document.createElement("p");
         languageTitle.classList.add("language-title");
-        languageTitle.innerHTML = "Languages: ";
+        languageTitle.textContent = "Languages: ";
 
         projectTile.appendChild(languageTitle);
 
@@ -107,7 +107,7 @@ const getRepoLanguages = async (repositoryName) => {
 
             let span = document.createElement("span");
             span.classList.add("language");
-            span.innerHTML = `${language}: ${languagePercentage}%`;
+            span.textContent = `${language}: ${languagePercentage}%`;
 
             projectTile.appendChild(span);
         }); 
@@ -124,7 +124,7 @@ projectsTiles.forEach(projectTile => {
 
 const getYear = () => {
     const yearContainer = document.getElementById('year');
-    yearContainer.innerHTML = new Date().getFullYear();
+    yearContainer.textContent = new Date().getFullYear();
 };
 
 getYear();
