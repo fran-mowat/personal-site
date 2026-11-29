@@ -55,6 +55,7 @@ scrollCue.init();
 
 const removeMenu = () => {
     mobileMenu.classList.remove("open");
+    dropdownButton.ariaExpanded = false;
 
     dropdownButton.addEventListener("click", displayMenu);
     document.body.removeEventListener("click", removeMenu);
@@ -64,6 +65,7 @@ const displayMenu = (e) => {
     e.stopPropagation();
 
     mobileMenu.classList.add("open");
+    dropdownButton.ariaExpanded = true;
 
     document.body.addEventListener("click", removeMenu);
     dropdownButton.removeEventListener("click", displayMenu);  
