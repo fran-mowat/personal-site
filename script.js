@@ -27,9 +27,15 @@ const checkPagePosition = () => {
 
 window.addEventListener("scroll", checkPagePosition);
 
-const copyEmail = () => {
+const copyEmail = async () => {
     const snackbar = document.getElementById("snackbar");
-    navigator.clipboard.writeText("franmowat33@gmail.com");
+    try {
+        await navigator.clipboard.writeText("franmowat33@gmail.com");
+        snackbar.textContent = "Email copied to keyboard."
+    } catch (error) {
+        snackbar.textContent = "Error copying email to clipboard."
+    }
+    
     snackbar.classList.add("show");
     setTimeout(() => snackbar.classList.remove("show"), 3000);
 };
